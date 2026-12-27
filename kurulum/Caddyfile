@@ -1,0 +1,5 @@
+{$ALAN_ADI} {
+	reverse_proxy sunum:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

@@ -1,0 +1,3 @@
+# Ekibin programı yalnızca Python standart kütüphanesini kullanır.
+# xlsx_to_csv.py için:
+openpyxl

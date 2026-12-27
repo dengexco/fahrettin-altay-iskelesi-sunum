@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* dengeX marka paletinin beyaz zemin için koyulaştırılmış hâli.
+   Metin renkleri beyaz üzerinde en az 4,5:1 kontrast verir. */
+@theme {
+  --color-ink-950: #ffffff;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f6f8fd;
+  --color-ink-800: #edf2fb;
+  --color-ink-700: #dbe5f7;
+  --color-mist: #0d1f3f;
+  --color-haze: #43536f;
+  --color-sky: #0e7490;
+  --color-azure: #1d56d8;
+  --color-lilac: #7a1fa2;
+  --color-royal: #315fe8;
+  --color-cobalt: #327fe9;
+  /* Konuşmacı ekranları: mavi şerit, kutu, turuncu ilerletme işareti */
+  --color-band: #1b3f9c;
+  --color-tint: #16244a;
+  --color-cue: #4d2c12;
+  --color-cueink: #ffcf9f;
+  /* Beyaz zeminde çizgi, dolgu ve ayraç tonu (saydamlıkla kullanılır) */
+  --color-veil: #1b3b7a;
+
+  --font-display: var(--font-manrope), "Manrope", Inter, Arial, sans-serif;
+  --font-sans: var(--font-inter), Inter, Arial, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-ink-950);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #0878a8, #2563eb 52%, #7a1fa2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand {
+  color: #ffffff;
+  background: linear-gradient(115deg, #315fe8, #327fe9 55%, #5a78e8);
+}
+
+.glass,
+.card {
+  background: #f7f9fd;
+  border: 1px solid rgba(27, 59, 122, 0.14);
+  box-shadow: 0 1px 2px rgba(13, 31, 63, 0.04);
+}
+
+.glass-core,
+.card-active {
+  background:
+    linear-gradient(180deg, #f1f6ff, #e6effe) padding-box,
+    linear-gradient(120deg, #0891b2, #2563eb 50%, #7a1fa2) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 14px 36px -22px rgba(37, 99, 235, 0.45);
+}
+
+.code-panel {
+  background: #f7f9fd;
+  border: 1px solid rgba(27, 59, 122, 0.16);
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-haze);
+}
+.data-table tbody tr {
+  border-top: 1px solid rgba(27, 59, 122, 0.12);
+}
+.data-table tbody tr:nth-child(odd) {
+  background: rgba(27, 59, 122, 0.03);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(27, 59, 122, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 59, 122, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Konuşmacı ekranları: telefon metnindeki lacivert görünüm. Marka tonları bu kapsamda yeniden tanımlanır;
+   içindeki slayt önizlemesi (.on-paper) perdedeki açık renklere geri döner. */
+.speaker {
+  --color-mist: #eaf0fc;
+  --color-haze: #b3c1dc;
+  --color-azure: #9cbcff;
+  --color-veil: #8fa9dd;
+  --color-emerald-600: #4ade80;
+  --color-amber-600: #ffb066;
+  color-scheme: dark;
+  background: #0c1630;
+  color: var(--color-mist);
+}
+.speaker .on-paper {
+  --color-mist: #0d1f3f;
+  --color-haze: #43536f;
+  --color-azure: #1d56d8;
+  --color-veil: #1b3b7a;
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  color-scheme: light;
+  background: #ffffff;
+  color: var(--color-mist);
+}
+body:has(.speaker) {
+  background: #0c1630;
+}
+.speaker :focus-visible {
+  outline: 3px solid #ff8a1f;
+  outline-offset: 2px;
+}

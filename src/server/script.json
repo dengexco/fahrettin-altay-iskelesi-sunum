@@ -1,0 +1,2127 @@
+{
+ "slides": [
+  {
+   "no": 1,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Hocam merhaba, arkadaşlar merhaba. Ben Doğukan Ercan. Ekip arkadaşlarım Haniye Housseini ve Mahmut Furkan Çiçek.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Stokastik Süreçler dönem projemizde İzmir'deki Fahrettin Altay Feribot İskelesi'nin girişlerini inceledik. Orada birbirinden bağımsız iki kuyruk var: yayalar turnikeden, araçlar araç kapısından geçiyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Sahada veri topladık, iki matematiksel kuyruk modeli kurduk, Python'da benzetim yazdık. Sonra “ne değişirse kuyruk kısalır?” sorusuna dört senaryoyla cevap aradık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Girişi ve kodu ben, sahayı, veriyi ve modelleri Haniye, benzetimi ve sonuçları Mahmut Furkan anlatacak.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 2,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Projenin amacı tek cümleyle şu: gerçek bir kuyruğu gözlemle, modelle, benzet ve iyileştir.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Ekrandaki yüzdeler değerlendirme ağırlıkları. Veri toplama yüzde 20, kuyruk modeli yüzde 20, benzetim yüzde 25, senaryo analizi yüzde 20, rapor ve sunum yüzde 15.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "En büyük pay benzetimde. Bu yüzden sunumda da en çok yeri benzetime ve koduna ayırdık.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 3,
+   "seconds": 45,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Çalışmayı altı aşamada yürüttük, her aşamanın çıktısı bir sonrakinin girdisi oldu. İlk aşama gözlem: 15 Aralık Salı günü 16:16 ile 16:41 arasında iskeledeydik.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Veri analizi",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Veriyi temizledik ve sürelerin üstel dağılıma uyup uymadığını K-S ve ki-kare testleriyle sınadık.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Kuyruk modeli",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "İki analitik model kurduk: kapasitesi sınırsız olan ve kapasitesi sınırlı olan.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Benzetim",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Python ile benzetim yazdık. Rassal sayıları da kendimiz ürettik.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Senaryolar",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Mevcut durumu üç alternatifle karşılaştırdık.",
+     "step": 4
+    },
+    {
+     "kind": "click",
+     "text": "Rapor ve sunum",
+     "count": 1,
+     "step": 4
+    },
+    {
+     "kind": "say",
+     "text": "Son olarak raporu ve bu sunumu hazırladık. Şimdi iskeleyi, veriyi ve modelleri anlatması için sözü Haniye'ye veriyorum.",
+     "step": 5
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 4,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Teşekkürler Doğukan. İncelediğimiz yer İzmir'deki Fahrettin Altay, diğer adıyla Üçkuyular Feribot İskelesi. Buradan Bostanlı'ya hem yolcu hem araç taşınıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Girişte iki akış var. Yayalar turnikeden, araçlar araç giriş kapısından geçiyor. Birbirlerini etkilemedikleri için ikisini ayrı kuyruk olarak ele aldık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "İkisinde de tek hizmet noktası var ve ilk gelen ilk hizmeti alıyor, yani FIFO. Analizde 58 yaya ve 25 araç gelişi kullandık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Hava açık ama soğuktu, yaklaşık 10 derece. Yağış yoktu.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Neden iki kuyruk var?",
+     "a": "Yayalar turnikeden, araçlar araç kapısından giriyor. Kapıları ve sıraları ayrı, biri diğerini bekletmiyor. Bu yüzden birbirinden bağımsız, tek kapılı iki kuyruk kurduk.",
+     "asked": true
+    },
+    {
+     "q": "İki geliş fazladan kuyruk içerir mi?",
+     "a": "Hayır. İki geliş akışı var ama her biri kendi kapısına gidiyor; toplam iki kuyruk var, fazlası yok. Aynı kapıya gelselerdi tek kuyruk olur, geliş hızları toplanırdı: dakikada 3,22 artı 1,18, yani 4,40. İki kişi aynı anda gelirse de yeni kuyruk oluşmaz, ikinci kişi aynı sırada bekler.",
+     "asked": true
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "seconds": 20,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Bunlar gözlem sırasında çektiğimiz zaman damgalı fotoğraflar. Hepsi 15 Aralık 2026 tarihli ve 16:16 ile 16:41 arasında çekildi.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Solda üstte araç kuyruk alanı ve dubalarla ayrılmış şeritler, altında rampada yaya binişi ve bekleyen araçlar var. Ortada yaya giriş kapısını, sağda turnikede oluşan kuyruğu görüyorsunuz.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 6,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Ölçümü kronometre ve video kaydıyla yaptık. Her müşteri için üç an önemliydi: geliş, hizmetin başlaması ve ayrılış.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Zamanları dakika ve saniye olarak elle yazdık. Ham Excel dosyasına dokunmadık, saniyeye çevirme işini program yapıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Kullandığımız ilk gelişten son gelişe kadar geçen süre yayalarda 17 dakika 44 saniye, araçlarda 20 dakika 18 saniye.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Raporda gözlem süresi neden 20:48 ve 21:45?",
+     "a": "Slayttaki süre ilk geliş ile son geliş arası. Rapordaki ise gözlemin bittiği an: yaya grubunun son kaydı 20:48, son aracın ayrılışı 21:45. İkisi de aynı gözlem."
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "İki kuyruk da aynı şekilde işliyor, o yüzden tek diyagram yetiyor. Müşteri geliyor ve geliş anını, yani t1'i kaydediyoruz.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "“Kapı boş mu?” ve kuyruk",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Kapı doluysa müşteri sıraya giriyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Hizmet",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Kapı boşsa ya da önceki müşteri ayrıldıysa hizmet başlıyor. Bu an t2.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Ayrılış",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Kontrol bitince müşteri ayrılıyor. Bu da t3.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Formüller",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Bu zamanlardan üç süre hesaplıyoruz. Ardışık iki gelişin farkı, gelişler arası süre. Ayrılıştan gelişi ve hizmeti çıkarınca kuyrukta bekleme. Ayrılıştan yalnızca gelişi çıkarınca sistemde geçen toplam süre.",
+     "step": 4
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 8,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Temizlenmiş verinin özeti bu tabloda. Yayalar ortalama 18,66 saniyede bir geliyor ve hizmetleri 16,94 saniye sürüyor. Araçlar 50,75 saniyede bir geliyor, hizmetleri 23,04 saniye.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Bu ortalamaların tersi bize hızları veriyor. Yayada dakikada 3,2 geliş var, turnikenin kapasitesi 3,5. Araçta 1,2 gelişe karşılık kapasite 2,6.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "En önemli satır en alttaki: kullanım oranı ro. Yayada 0,908, yani turnike zamanın yaklaşık yüzde 91'inde dolu. Araçta 0,454, yani kapı zamanın yarısından fazlasında boş.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Veri sonuçları var mı?",
+     "a": "Var. 58 yaya ve 25 araç gelişini kullandık; kayıtların hepsi raporun Ek A bölümünde. Yayada ortalama geliş aralığı 18,66, hizmet 16,94 saniye. Araçta 50,75 ve 23,04 saniye. Kuyrukta bekleme yayada 53,10, araçta 11,52 saniye.",
+     "asked": true
+    },
+    {
+     "q": "58 geliş varken neden 51 hizmet süresi var?",
+     "a": "İlk altı yayanın ayrılış ve hizmet kaydı yok, 11 numaralı yayanın da hizmet süresi yok. 58 eksi 7, 51."
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "seconds": 45,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Ham Excel dosyasını olduğu gibi koruduk ve sorunlu kayıtlar için kararlarımızı tek tek belgeledik.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "En önemlisi 63 ile 91 arasındaki yayalar. Bu 29 kişi tek grup olarak kaydedildi, tek tek geliş zamanları yok. Olmayan veriyi uydurmak yerine çıkardık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "7, 15, 35 ve 47 numaralar veri sayfasında bulunmuyor. 11 numaralı yaya 10'dan önce ayrıldığı için hizmet süresi belirlenemedi, ortalamalara katmadık. Araç 14 ise sıfır anındaki başlangıç referansımız, onu geliş saymadık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "22 ve 23 numaralı yayalar sistemde 6 ile 10 dakika kalmış. Bunları aykırı değer olarak işaretledik, ama ortalama beklemeye dahiller.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Raporda 22 ve 23 için “çıkarıldı” yazıyor, hangisi doğru?",
+     "a": "Slayt doğru: program ikisini de ortalamaya katıyor ve gözlenen 53,10 saniye böyle çıkıyor. İkisi çıkarılsaydı ortalama 34,35 saniye olurdu. Raporun 2.2 numaralı tablosundaki ifade programla uyuşmuyor, sorulursa bunu açıkça söyle."
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Şimdi sürelerin yapısına bakalım. Çubuklar bizim verimiz, koyu çizgi aynı ortalamaya sahip üstel dağılım.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Düzensizliği değişim katsayısıyla ölçüyoruz: standart sapma bölü ortalama, kısaca CV. Üstel dağılımda bu değer 1.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada CV 1,34. Medyan 7 saniye ama 120 saniyeye varan boşluklar var, çünkü insanlar gruplar hâlinde geliyor. Araçta CV 0,70, gelişler daha düzenli.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 11,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Hizmet sürelerinde durum farklı. Yayada ortalama 16,94, standart sapma 16,60 saniye. CV 0,98, yani üstel dağılıma çok yakın.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araçta her kontrol 18 ile 30 saniye arasında bitiyor. Standart sapma yalnızca 2,70 saniye, CV 0,12. Hizmet neredeyse sabit.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Bunu aklınızda tutun. M/M/1 modeli hizmet süresini çok değişken varsayıyor, bu yüzden araç beklemesini olduğundan uzun tahmin edecek.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 12,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Dört süreyi aynı eksende görüyoruz. Kutu verinin ortadaki yarısı, lacivert çizgi medyan, turuncu işaret ortalama, uçlar en küçük ve en büyük değer.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yaya gelişlerinde ortalama 18,7, medyan 7 saniye. Birkaç uzun boşluk ortalamayı yukarı çekiyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "En alttaki araç hizmetinin kutusu ise çok dar. Sabit hizmet dediğimiz bu.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 13,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Burada her çizgi bir müşteri. Yatay eksen geldiği dakika, çizginin boyu kuyrukta ne kadar beklediği.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Üstte yayalar var. En uzun iki çizgi 22 ve 23 numaralı yayalar: 391 ve 634 saniye. Onların dışında, 15. dakikaya doğru beklemeler belirgin biçimde artıyor, kuyruk birikiyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Altta araçlar var. Beklemeler seyrek ve en fazla 57 saniye.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Önemli nokta şu: gözlem neredeyse boş kuyrukla başladı ve kısa sürdü. Sistemin oturmuş hâlini değil, başlangıç dönemini gördük. Sonuçlarda buna döneceğiz.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 14,
+   "seconds": 45,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "M/M/1 adındaki iki M, gelişler arası sürenin ve hizmet süresinin üstel dağıldığını varsayıyor. Bu doğruysa kuyruk hazır formüllerle çözülüyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Üstel dağılımın üç özelliği işimize yarıyor. Hafızasızlık: ne kadar beklediğiniz kalan süreyi değiştirmez. Gelişler Poisson sürecine uyar. Ve benzetimde tek formülle üretilebilir.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Test sonuçları",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Sağda verimizi sınıyoruz, turuncu çizgi CV eşittir 1. Yaya gelişleri ve araç hizmeti üstel değil, iki test de reddediyor. Yaya hizmeti ve araç gelişlerinde testler ayrışıyor; ayrıntısı sonraki slaytta.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Alttaki açıklama",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Araç hizmeti neredeyse sabit olduğu için M/M/1 araçta beklemeyi abartıyor. Bu yüzden formülle yetinmeyip gerçek veriyle benzetim de yaptık.",
+     "step": 2
+    }
+   ],
+   "qa": [
+    {
+     "q": "Testte ret çıktığı hâlde üstel dağılımı nasıl aldınız?",
+     "a": "Üstel, verimizden çıkan sonuç değil, M/M/1 formülünün varsayımı. Sınadık ve tam uymadığını gördük. Bu yüzden M/M/1'i yaklaşık bir karşılaştırma değeri olarak kullandık. Senaryoları ve önerileri üstele değil, gözlediğimiz gerçek sürelere dayandırdık.",
+     "asked": true
+    },
+    {
+     "q": "Üstel dağılımın olasılık ve kümülatif dağılımı nedir?",
+     "a": "Yoğunluk f(x) = λe^(−λx), kümülatif dağılım F(x) = 1 − e^(−λx). λ, 1 bölü ortalama. Örnek: yaya hizmetinin ortalaması 16,94 saniye. Hizmetin 20 saniyeden kısa sürme olasılığı 1 − e^(−20/16,94), yani yaklaşık 0,69.",
+     "asked": true
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Göz kararıyla yetinmedik, iki test yaptık: Kolmogorov–Smirnov ve ki-kare. Sıfır hipotezimiz: veri üstel dağılıma uyar. Anlamlılık düzeyi yüzde 5.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Renkli basamaklar verimiz, kesikli eğri üstel dağılım. K-S, aralarındaki en büyük farka bakıyor; bu turuncu çizgi. Ki-kare ise veriyi sınıflara bölüp her sınıfta beklenen sayıyla karşılaştırıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yaya gelişlerini ve araç hizmetini iki test de reddediyor. Yaya hizmetini K-S kabul ediyor, ki-kare sınırda reddediyor. Araç gelişlerini K-S kabul ediyor ama ki-kare reddediyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yani üstel dağılım bizim için kesin bir sonuç değil, formülün varsayımı. Bu yüzden senaryoları gözlediğimiz gerçek sürelerle çalıştırdık.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Ki-kare testi yaptınız mı?",
+     "a": "Evet. Eşit olasılıklı sınıflar kurduk, her sınıfta beklenen sayı en az 5. Yaya gelişleri 35,11, kritik 15,51: ret. Yaya hizmeti 15,86, kritik 15,51: sınırda ret. Araç gelişleri 12,33, kritik 5,99: ret. Araç hizmeti 37,60, kritik 7,82: ret.",
+     "asked": true
+    },
+    {
+     "q": "K-S kabul ederken ki-kare neden reddediyor?",
+     "a": "K-S yalnızca en büyük farka bakar, ki-kare her sınıfa ayrı bakar. Araç gelişlerinde 14,6 ile 35,2 saniye arasında üstele göre 6 gözlem beklenirken hiç gözlem yok; ki-kare bunu yakalıyor. Yaya hizmeti ise gerçekten sınırda: 10 sınıfla ret, 8 sınıfla kabul çıkıyor.",
+     "asked": true
+    },
+    {
+     "q": "Kritik değer nereden geliyor?",
+     "a": "1,36 bölü kök n. n gözlem sayısı, 1,36 ise yüzde 5 anlamlılık için kullanılan katsayı."
+    },
+    {
+     "q": "Ortalamayı aynı veriden tahmin ettiniz, test geçerli mi?",
+     "a": "Yaklaşık bir test. Lilliefors düzeltmesi uygulanırsa kritik değerler küçülür ve sınıra yakın kararlar, özellikle araç gelişleri, değişir. Ki-kare testi de araç gelişlerini reddediyor. Bu yüzden orada üsteli kesin kabul etmiyoruz."
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "seconds": 30,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Kuyrukları Kendall–Lee gösterimiyle tanımlıyoruz. Model 1'de kapasite sınırsız. Model 2'de sistemde en fazla K müşteri olabiliyor: yayada 10, araçta 5.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Birinci M",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Gelişler arası süre üstel.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "İkinci M",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Hizmet süresi üstel.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "1",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Tek turnike, tek araç kapısı.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "FIFO",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "İlk gelen ilk hizmeti alıyor.",
+     "step": 4
+    },
+    {
+     "kind": "click",
+     "text": "Kapasite",
+     "count": 1,
+     "step": 4
+    },
+    {
+     "kind": "say",
+     "text": "İki modelin tek farkı bu.",
+     "step": 5
+    },
+    {
+     "kind": "click",
+     "text": "Kaynak nüfus",
+     "count": 1,
+     "step": 5
+    },
+    {
+     "kind": "say",
+     "text": "Gelebilecek müşteri sayısını sınırsız kabul ettik.",
+     "step": 6
+    }
+   ],
+   "qa": [
+    {
+     "q": "K değerlerini nasıl belirlediniz?",
+     "a": "Bekleme alanına bakarak gözle tahmin ettik, ölçmedik. Sonuç K'ye duyarlı: yayada K 8 olsaydı Model 2 beklemesi 50,8 saniye, 12 olsaydı 74,1 saniye çıkardı."
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "seconds": 20,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Model 1 klasik M/M/1. Formüller üstte, tek girdileri lambda ve mü.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada kuyrukta ortalama 9 kişi var ve bekleme 167 saniye, yani 3 dakikaya yakın. Turnikenin boş olma olasılığı yalnızca yüzde 9.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araçta bekleme 19 saniye ve kapı zamanın yüzde 55'inde boş.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 18,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Model 2'de sistem doluysa yeni gelen giremiyor. Bunun olasılığına P K, içeri gerçekten giren akışa da etkin geliş hızı diyoruz.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada gelenlerin yüzde 5,4'ü dolu sistemle karşılaşıyor. Kuyruk sınırsız uzayamadığı için bekleme 167 saniyeden 63 saniyeye iniyor. Sahada ölçtüğümüz değer 53 saniye, yani oldukça yakın.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araçta kapasite nadiren doluyor, sonuç pek değişmiyor: 16,89 saniye. Gözlenen 11,52.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 19,
+   "seconds": 60,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Bu slayt canlı bir hesaplayıcı. Başlangıçta yayanın gözlenen değerleri var.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "Geliş hızını 3,22'den 3,86'ya çek",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Talebi yüzde 20 artırdım. Ro 1'i geçti, Model 1 artık çözüm vermiyor: gelen, hizmet edilenden fazla. Model 2 hâlâ sonuç veriyor, çünkü orada kuyruk sınırlı.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "“Yaya” düğmesine bas (değerler sıfırlanır), sonra hizmet hızını 3,54'ten 4,43'e çek",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Şimdi hizmet süresini yüzde 20 kısalttım. Model 1'de bekleme 170 saniyeden 36 saniyeye düştü.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yani yaya turnikesi tam sınırda: küçük bir değişiklik çok büyük sonuç veriyor. Bunu benzetimle de sınadık. Söz Mahmut Furkan'da.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Neden burada 0,910 ve 170,6, önceki slaytta 0,908 ve 167,1?",
+     "a": "Kaydırıcılar lambda ve müyü iki haneye yuvarlıyor: 3,22 ve 3,54. Ro 1'e bu kadar yakınken küçük bir yuvarlama bile beklemeyi 3 saniye oynatıyor."
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Teşekkürler Haniye. Benzetim, kuyruğu bilgisayarda müşteri müşteri yeniden oynatmak demek. Bunun için önce rassal sayı gerekiyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Doğrusal eşlik üreteci kullandık. Önceki sayıyı 16807 ile çarpıyor, 2 üzeri 31 eksi 1'e bölüp kalanını alıyoruz. Kalanı yine aynı sayıya bölünce 0 ile 1 arasında bir sayı çıkıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Başlangıç değeri, yani tohum, 12345. İlk üç sayı tabloda: 0,0966, 0,8340 ve 0,9477.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Her sistem ve her senaryo aynı tohumla başlıyor. Böylece senaryolar arasındaki fark şanstan değil, yaptığımız değişiklikten geliyor.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "16807 ve 2³¹ − 1 nereden geliyor?",
+     "a": "Park ve Miller'ın 1988 tarihli makalesinde önerilen standart değerler. Kaynakçada var."
+    },
+    {
+     "q": "Neden hazır random kütüphanesini kullanmadınız?",
+     "a": "Üretimin her adımını gösterebilmek ve aynı tohumla her zaman aynı sonucu elde etmek için."
+    }
+   ]
+  },
+  {
+   "no": 21,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Elimizde 0 ile 1 arasında sayılar var, bize saniye lazım. Ters dönüşüm bunu yapıyor: dağılım fonksiyonunu U'ya eşitleyip x'i çekiyoruz. Sonuç: x eşittir eksi m çarpı ln, parantez içinde 1 eksi U.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Örnekte yaya gelişleri var, ortalama 18,66 saniye.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "1. sayı",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "0,0966. Sol eksenden eğriye gidip aşağı iniyoruz: 1,90 saniye.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "2. sayı",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "0,8340, karşılığı 33,51 saniye.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "3. sayı",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "0,9477, karşılığı 55,06 saniye. Sayı 1'e yaklaştıkça süre uzuyor.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 22,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Veri üstele uymuyorsa formül yanıltır. O zaman doğrudan gözlediğimiz süreler arasından seçim yapıyoruz. Her gözlemin olasılığı eşit: 1 bölü n.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "U'yu gözlem sayısıyla çarpıp aşağı yuvarlıyor, 1 ekliyoruz. Bu bize kaçıncı gözlemi alacağımızı söylüyor. Örnekte 25 araç hizmet süresi var.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "1. sayı",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "0,0966 bizi 3. gözleme götürüyor: 24 saniye.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "2. sayı",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "0,8340, 21. gözlem: 24 saniye.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "3. sayı",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "0,9477, 24. gözlem: 21 saniye. Böylece araç hizmetinin neredeyse sabit olduğu gerçeği korunuyor.",
+     "step": 3
+    }
+   ],
+   "qa": [
+    {
+     "q": "Üçgen dağılımı neden kullandınız?",
+     "a": "Kullanmadık. Programda iki girdi var: üstel dağılım ve gözlediğimiz gerçek süreler. Üçgen dağılım daha çok veri yokken en küçük, en olası ve en büyük değer tahminiyle kurulur; bizde ölçülmüş veri vardı. Kullansaydık önce ki-kare testinden geçirmemiz gerekirdi.",
+     "asked": true
+    },
+    {
+     "q": "Genel dağılımın olasılık ve kümülatif dağılımını biliyor musunuz?",
+     "a": "Genel dağılım, yani G, tek bir formül değil, herhangi bir dağılım olabilir. Kümülatif dağılım her zaman F(x) = P(X ≤ x). Sürekli dağılımda bu, yoğunluk f'nin x'e kadar integrali. Bizim gerçek veride her gözlemin olasılığı 1/n, kümülatif dağılım da K-S grafiğindeki basamaklı eğri.",
+     "asked": true
+    }
+   ]
+  },
+  {
+   "no": 23,
+   "seconds": 30,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Benzetimin bir turu böyle işliyor. Başta kapı boş, toplamlar sıfır.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Geliş, hizmet, boş nokta",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Her müşteri için önce geliş zamanını, sonra hizmet süresini üretiyoruz. Ardından en erken boşalacak hizmet noktasını buluyoruz.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Başlangıç, bekleme, toplam",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Müşterinin gelişi ile kapının boşalma anından hangisi daha geçse hizmet o anda başlıyor. Başlangıçtan gelişi çıkarınca bekleme çıkıyor. Toplama ekleyip sıradaki müşteriye geçiyoruz.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Sonuç",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Müşteriler bitince toplam beklemeyi müşteri sayısına bölüyoruz.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 24,
+   "seconds": 50,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Az önceki akışı gerçek sayılarla izleyelim. Her tıklamada bir müşteri işleniyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "1. müşteri",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Birinci müşteri 15,47'de geliyor. Kapı boş, beklemiyor. Hizmeti 10 saniye sürüyor, 25,47'de çıkıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "2. müşteri",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "İkinci müşteri yalnızca 1 saniye sonra geliyor ama kapı dolu: 9 saniye bekliyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "3, 4 ve 5. müşteri",
+     "count": 3,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Üçüncünün hizmeti 42 saniye sürünce arkadakiler birikiyor. Dördüncü 58, beşinci 61 saniye bekliyor.",
+     "step": 5
+    },
+    {
+     "kind": "click",
+     "text": "6. müşteri",
+     "count": 1,
+     "step": 5
+    },
+    {
+     "kind": "say",
+     "text": "Altıncı 71 saniye sonra geliyor. Kuyruk boşalmış, hiç beklemiyor.",
+     "step": 6
+    },
+    {
+     "kind": "click",
+     "text": "10. müşteriye kadar",
+     "count": 4,
+     "step": 6
+    },
+    {
+     "kind": "say",
+     "text": "On müşterinin ortalama beklemesi 20,73 saniye. Program aynı işi 10 bin müşteri için yapıyor.",
+     "step": 10
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 25,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Üç deney kurduk ve her birini 30 kez, birbirinden bağımsız tekrarladık.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "3a'da üstel dağılım ve 10 bin müşteri var. Model 1 ile aynı varsayımlar, amacı kodu doğrulamak.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "3b'de gözlediğimiz gerçek süreler ve yine 10 bin müşteri var. Bu, uzun dönem davranış.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "3c'de de gerçek süreler var ama müşteri sayısı sahadaki kadar: 58 yaya, 25 araç. Gözlemle en adil karşılaştırma bu.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Altta bir ek deneme var: 30 müşteriyi 100 kez tekrarladık, toplam 3000 müşteri. Üretilen sayılar ki-kare testini de geçti. Her sonucu yüzde 95 güven aralığıyla veriyoruz.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "30 veri alıp 100 tekrar yaptınız mı?",
+     "a": "Evet, toplam 3000 müşteri. Gerçek veriyle bekleme yayada 53,01 ± 8,63, araçta 7,75 ± 0,87 saniye. Üstel dağılımla 45,52 ± 7,40 ve 17,85 ± 3,35. Her tekrar boş kuyrukla başladığı için yayada uzun dönem sonucu olan 167 saniyenin altında kalıyor.",
+     "asked": true
+    },
+    {
+     "q": "Yalnızca üstel dağılımla yaptınız mı?",
+     "a": "Evet, 3a deneyi yalnızca üstel dağılım kullanıyor. Yayada 167,09, araçta 19,28 saniye çıktı; formül 167,10 ve 19,16 veriyor. Üretilen 3000 sayı da ki-kare testinden geçti: 21,13 ve 8,01, kritik değer 30,14. Bu, kodun doğru olduğunu gösterir; iskelenin üstel olduğunu göstermez.",
+     "asked": true
+    },
+    {
+     "q": "t değeri neden 2,045?",
+     "a": "30 tekrar olduğu için serbestlik derecesi 29. Yüzde 95 güven için t tablosundaki değer 2,045."
+    }
+   ]
+  },
+  {
+   "no": 26,
+   "seconds": 15,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Kodun doğru çalıştığını burada görüyoruz. Turkuaz çizgi, tekrarlar arttıkça benzetimin ortalaması. Gölgeli bant yüzde 95 güven aralığı. Kesikli çizgi Model 1'in formül sonucu.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Benzetim 167,09, formül 167,10 saniye. Fark 0,01 saniye ve formül değeri bandın içinde.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Aralık neden ±15,9 gibi geniş?",
+     "a": "Yayada ro 1'e çok yakın, bu yüzden tekrarlar birbirinden çok farklı çıkıyor. Aynı deneyde araçta aralık yalnızca ±0,4."
+    }
+   ]
+  },
+  {
+   "no": 27,
+   "seconds": 30,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Şimdi canlı bir gösterim. Programımızın aynısı bu sayfada da çalışıyor.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "“Çalıştır” düğmesine bas",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yaklaşık 3,6 milyon rassal sayı üretildi ve yedi sonucun yedisi de raporumuzdaki Python çıktısıyla aynı.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Aynı tohum her zaman aynı sayıları verdiği için sonuçlarımızı isteyen herkes yeniden üretebilir.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 28,
+   "seconds": 55,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Burada parametreleri değiştirip benzetimi anında çalıştırabiliyoruz.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "Talep çarpanını 1,10 yap, “Benzetimi çalıştır”a bas",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yaya talebi yalnızca yüzde 10 artsa ro 0,999 oluyor. Bekleme 230 saniyeden yaklaşık 1.370 saniyeye, yani 20 dakikanın üstüne çıkıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Hocam, denemek istediğiniz bir değer varsa şimdi çalıştırabiliriz.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "Varsa isteneni dene, sonra devam et",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Bütün bu sonuçları üreten kodu şimdi Doğukan anlatacak.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 29,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Teşekkürler Mahmut Furkan. Programımız tek dosya, 259 satır ve yalnızca Python'un standart kütüphanesini kullanıyor. Başlayınca analyze fonksiyonu iki kez çalışıyor: önce yaya, sonra araç için.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Veri, test ve modeller",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "analyze önce veriyi okuyor, K-S testini yapıyor ve iki analitik modeli hesaplıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Benzetim ve senaryolar",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Sonra simulate ile deneyleri çalıştırıyor. simulate, tek bir turu oynatan simulate_once'ı 30 kez çağırıyor. Senaryo analizi de aynı fonksiyonu kullanıyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Rassal sayılar",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "En sağda rassallık var. Süreler ya exponential ya da from_data ile üretiliyor. İkisi de aynı kaynaktan, random_u'dan besleniyor.",
+     "step": 3
+    }
+   ],
+   "qa": [
+    {
+     "q": "Kodu açıp gösterir misiniz?",
+     "a": "or3-sunum/analysis/kod/python/queue_project.py dosyasını aç. or3-sunum klasörünün hemen içindeki aynı adlı dosya eski sürüm."
+    }
+   ]
+  },
+  {
+   "no": 30,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "En üstte üç standart modül var: csv veriyi okumak, math logaritma ve karekök, pathlib dosya yolu için.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Benzetim ayarları",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Tohum 12345, uzun deneylerde 10 bin müşteri, 30 tekrar.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "t değeri ve kapasiteler",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Güven aralığı için t değeri 2,045. Model 2'nin kapasiteleri yayada 10, araçta 5.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Veri klasörü",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Veri dosyalarının bulunduğu klasör.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "to_seconds",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Bu fonksiyon dakika ve saniye olarak yazılmış zamanı saniyeye çeviriyor. Kayıt yoksa, yani tire varsa, None döndürüyor.",
+     "step": 4
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 31,
+   "seconds": 30,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "read_data her müşterinin geliş, ayrılış ve hizmet süresini üç ayrı listede topluyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Satır satır okuma",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Dosyayı satır satır okuyor, her değeri to_seconds ile saniyeye çeviriyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Listeler dönüyor",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Listeleri olduğu gibi döndürüyor. Eksikler None kalıyor, temizlik daha sonra yapılıyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "mean",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Aritmetik ortalama. Lambda ve mü bunun tersinden geliyor.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "std_dev",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Örneklem standart sapması. Hem veri özetinde hem güven aralığında kullanıyoruz.",
+     "step": 4
+    }
+   ],
+   "qa": [
+    {
+     "q": "Neden n değil de n − 1'e bölünüyor?",
+     "a": "Ortalamayı da aynı veriden hesapladığımız için. n − 1'e bölmek, varyansın olduğundan küçük tahmin edilmesini önler."
+    }
+   ]
+  },
+  {
+   "no": 32,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Mahmut Furkan'ın anlattığı üretecin kodu bu kadar kısa. Çarpan 16807, bölen 2 üzeri 31 eksi 1. state değişkeni son üretilen sayıyı tutuyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "reset_random",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Diziyi 12345'e geri sarıyor. Her sistemin ve her senaryonun başında çağrılıyor, böylece hepsi aynı rassal sayılarla başlıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Yeni sayı",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "random_u her çağrıldığında son sayıyı çarpıp bölümden kalanı alıyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "0 ile 1 arası",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Sonra bölene bölüp 0 ile 1 arasında bir sayı döndürüyor. Programdaki bütün rassallık bu satırdan çıkıyor.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 33,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "exponential, ters dönüşümün tek satırlık hâli: eksi ortalama çarpı ln, parantez içinde 1 eksi U.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "from_data",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Gözlem listesinden rastgele birini seçiyor. Python saymaya sıfırdan başladığı için burada artı 1 yok.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "K-S hazırlık",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "ks_test önce veriyi sıralıyor ve ortalamasını alıyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "En büyük fark",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Her noktada verimiz ile üstel eğri arasındaki farka bakıyor, en büyüğünü saklıyor. D değeri bu.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Kritik değer",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Kritik değer 1,36 bölü kök n. D bundan küçükse veri üstel kabul ediliyor. Haniye'nin gösterdiği K-S sonuçları bu fonksiyondan geliyor.",
+     "step": 4
+    }
+   ],
+   "qa": [
+    {
+     "q": "Neden ln(U) değil de ln(1 − U)?",
+     "a": "İkisi de olur, çünkü 1 − U da 0 ile 1 arasında düzgün dağılır. 1 − U, denklemin doğrudan çözümü olduğu için onu yazdık."
+    }
+   ]
+  },
+  {
+   "no": 34,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "mm1, Haniye'nin gösterdiği Model 1 formüllerinin birebir karşılığı. Önce ro: lambda bölü mü.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "P0",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Sistemin boş olma olasılığı. Yayada 0,092, araçta 0,546.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "L ve Lq",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "L sistemdeki, Lq kuyruktaki ortalama müşteri sayısı.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "W ve Wq",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Bunlar süreler. Lambda ve mü saniye başına olduğu için sonuç da saniye. Yayada bekleme 167,10.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 35,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "mm1k ise Model 2. K burada üçüncü girdi ve P0 artık K'ye de bağlı.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "L toplamı",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "L'yi bir döngüyle buluyoruz. Sistemde n müşteri olma olasılığını n ile çarpıp 0'dan K'ye kadar topluyoruz.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Engellenme",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "PK sistemin dolu olma olasılığı. Gelenlerin bu kadarı giremiyor, kalanı etkin geliş hızı.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Lq",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Kuyruktakileri bulmak için, hizmet almakta olanların ortalamasını L'den düşüyoruz.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Little yasası",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Müşteri sayısını etkin geliş hızına bölünce süre çıkıyor. Yayada 62,95 saniye.",
+     "step": 4
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 36,
+   "seconds": 50,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Programın kalbi burası. Süreleri üreten iki fonksiyonu dışarıdan alıyor, bu sayede aynı kod hem üstel hem gerçek veriyle çalışıyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Başlangıç durumu",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Başta her şey sıfır. free_at listesi her kapının ne zaman boşalacağını tutuyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Geliş ve hizmet",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Döngü her müşteri için bir kez dönüyor. Yeni gelişi öncekinin üstüne ekliyor, sonra hizmet süresini üretiyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "En erken boşalan kapı",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "En erken boşalan kapıyı buluyor. Hizmet, geliş ile kapının boşalma anından hangisi büyükse o anda başlıyor.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Bekleme ve bitiş",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Bekleme, başlangıç eksi geliş. Kapı, başlangıç artı hizmet anına kadar dolu.",
+     "step": 4
+    },
+    {
+     "kind": "click",
+     "text": "Ortalamalar",
+     "count": 1,
+     "step": 4
+    },
+    {
+     "kind": "say",
+     "text": "Toplamları müşteri sayısına bölünce bu turun ortalama beklemesi ve sistemde geçen süresi çıkıyor.",
+     "step": 5
+    }
+   ],
+   "qa": [
+    {
+     "q": "İkinci kapı için ayrı kod yazdınız mı?",
+     "a": "Hayır. servers değeri 2 olunca free_at listesinde iki değer oluyor, geri kalan kod aynı."
+    }
+   ]
+  },
+  {
+   "no": 37,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "simulate az önceki turu 30 kez çalıştırıyor. Turlar arasında üreteç sıfırlanmıyor, her turda farklı sayılar kullanılıyor. Turlar bu yüzden birbirinden bağımsız.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Güven aralığı",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yarı genişlik: 2,045 çarpı standart sapma bölü kök 30.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Dönen değerler",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Ortalama beklemeyi, yarı genişliği ve sistemdeki ortalama süreyi döndürüyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Senaryo tablosu",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Dört senaryo burada tanımlı. Her satırda talep çarpanı, hizmet süresi çarpanı ve kapı sayısı var. S1'de hizmet 0,8 ile çarpılıyor, S2'de kapı sayısı 2, S3'te talep çarpanı 1,2.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 38,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Bu fonksiyon önce mevcut kullanım oranını hesaplıyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Ro ve ortak tohum",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Her senaryoda yeni ro'yu buluyor ve üreteci başa sarıyor. Dört senaryo da aynı rassal sayılarla başlıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Değişen girdiler",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Gelişler arası süreyi talep çarpanına bölüyor, hizmet süresini kendi çarpanıyla çarpıyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Uzun ve kısa dönem",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Her senaryoyu iki kez çalıştırıyor: 10 bin müşteriyle uzun, sahadaki müşteri sayısıyla kısa dönem.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Değişim yüzdesi",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "S0'a göre yüzde değişimi hesaplıyor. Ro 1 veya üstündeyse satıra “unstable”, yani kararsız notu düşüyor.",
+     "step": 4
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 39,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "analyze her şeyi sırayla çağıran ana fonksiyon. Önce üreteci başa sarıyor ve dosyayı okuyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Geçerli gelişler",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Geliş zamanı olmayan kayıtları ayıklıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Gelişler arası süreler",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Ardışık gelişlerin farkını alıyor. n gelişten n eksi 1 süre çıkıyor; yayada 58 gelişten 57 süre.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Geçerli hizmetler",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Hizmet süresi olmayan kayıtları ayıklıyor. Yayada 51, araçta 25 süre kalıyor.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Gözlenen bekleme",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Sahadaki gerçek beklemeyi hesaplıyor: ayrılış eksi geliş eksi hizmet. Yayada ortalama 53,10 saniye.",
+     "step": 4
+    },
+    {
+     "kind": "click",
+     "text": "Lambda ve mü",
+     "count": 1,
+     "step": 4
+    },
+    {
+     "kind": "say",
+     "text": "Son olarak ortalamaların tersini alıp lambda ve müyü buluyor.",
+     "step": 5
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 40,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Bu bölüm sonuçları ekrana yazdırıyor. Önce veri özeti: sayılar, ortalamalar, hızlar ve ro.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "K-S testi",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Test iki süre için de çalışıyor, sonuca kabul ya da ret yazıyor.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "Kararlılık kontrolü",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Bir güvenlik kontrolü var. Ro 1 veya üstündeyse formüller geçersiz, fonksiyon burada duruyor.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "Model 1 ve Model 2",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Sorun yoksa iki modeli hesaplayıp yazdırıyor.",
+     "step": 3
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 41,
+   "seconds": 40,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Son parça. Bu iki küçük fonksiyon gerçek veriden örnek çekiyor.",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "3a",
+     "count": 1,
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Üstel girdi, 10 bin müşteri.",
+     "step": 1
+    },
+    {
+     "kind": "click",
+     "text": "3b",
+     "count": 1,
+     "step": 1
+    },
+    {
+     "kind": "say",
+     "text": "Aynı uzunlukta, ama gerçek veriyle.",
+     "step": 2
+    },
+    {
+     "kind": "click",
+     "text": "3c",
+     "count": 1,
+     "step": 2
+    },
+    {
+     "kind": "say",
+     "text": "Gerçek veri, sahadaki müşteri sayısı kadar.",
+     "step": 3
+    },
+    {
+     "kind": "click",
+     "text": "Karşılaştırma tablosu",
+     "count": 1,
+     "step": 3
+    },
+    {
+     "kind": "say",
+     "text": "Gözlem, iki model ve üç deney tek tabloda yan yana yazdırılıyor.",
+     "step": 4
+    },
+    {
+     "kind": "click",
+     "text": "Senaryolar ve giriş",
+     "count": 1,
+     "step": 4
+    },
+    {
+     "kind": "say",
+     "text": "En sonda senaryo analizi var. Programın başlangıcı da iki satır: önce yaya, sonra araç. Tamamı birkaç saniyede bitiyor.",
+     "step": 5
+    },
+    {
+     "kind": "say",
+     "text": "Peki bu program bize ne söyledi? Sonuçlar için söz yine Mahmut Furkan'da.",
+     "step": 5
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 42,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Teşekkürler Doğukan. Bütün yöntemleri sahada ölçtüğümüz beklemeyle karşılaştırıyoruz. Yeşil yazılı hata, gözleme en yakın olanı gösteriyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada gözlenen bekleme 53,10 saniye. En yakın sonuç 62,95 ile Model 2, hata yüzde 18,5. Sonra 88,48 ile kısa dönem benzetimi geliyor. Uzun dönem yöntemler 167 ile 222 saniye arasında, çok yüksek.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araçta gözlenen 11,52 saniye. En yakını 8,43 ile gerçek veriyle uzun dönem benzetimi, hata eksi yüzde 26,8. Kısa dönem benzetimi de neredeyse aynı.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Ortalama bekleme kaç? 4,02 mi?",
+     "a": "Bizde 4,02 diye bir bekleme yok. Kuyrukta bekleme sahada yayada 53,10, araçta 11,52 saniye. 4'e yakın iki sayımız var: Model 2'de sistemdeki ortalama yaya sayısı 4,05 kişi, 3b deneyinde yayanın sistemde geçirdiği süre 3,99 dakika. İkisi de kuyrukta bekleme değil.",
+     "asked": true
+    },
+    {
+     "q": "3b ve S0 aynı sistem, neden 222 ve 230?",
+     "a": "İkisi de mevcut sistemin uzun dönem benzetimi. S0'da üreteç başa sarılıyor, 3b ise 3a'nın kaldığı yerden devam ediyor; yani farklı rassal sayılar kullanıyorlar. Güven aralıkları örtüşüyor: 222,50 ± 16,2 ve 230,22 ± 21,0."
+    }
+   ]
+  },
+  {
+   "no": 43,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Aynı sonuçların grafiği. Turuncu kesikli çizgi sahada ölçtüğümüz değer. Çubuğun ucu bu çizgiye ne kadar yakınsa yöntem o kadar isabetli.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada çizgiye en çok Model 2 ve 3c yaklaşıyor. Araçta formüller çizgiyi aşıyor, gerçek veriyle benzetim biraz altında kalıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Çubukların ucundaki ince işaretler yüzde 95 güven aralığı.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 44,
+   "seconds": 35,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "İki ayrı soru var. Birincisi, kod doğru mu? 3a, Model 1 ile aynı varsayımları kullanıyor. Yayada fark 0,01, araçta 0,12 saniye ve formül değerleri güven aralığının içinde. Kod doğru.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "İkincisi, model gerçeğe benziyor mu? Sağda gözleme en yakın yöntemler sıralı.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Uzun dönem yöntemler sistemin oturmuş hâlini hesaplıyor. Biz ise neredeyse boş kuyrukla başlayan, yaklaşık 21 dakikalık bir dönemi izledik. Yayada kuyruk daha tam birikmemişti; uzun dönem sonuçlar bu yüzden yüksek.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 45,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Şimdi “ne değiştirebiliriz?” sorusuna geçelim. S0 mevcut sistem, karşılaştırma noktamız.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "S1'de hizmet süresi yüzde 20 kısalıyor, örneğin daha hızlı bir kontrol işlemiyle. S2'de ikinci bir hizmet noktası açılıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "S3 bir iyileştirme değil, dayanıklılık testi: talep yüzde 20 artarsa ne olur?",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Kutuların altında yeni kullanım oranları var. Yayada S3'te ro 1,090, yani 1'i geçiyor.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 46,
+   "seconds": 20,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Yaya turnikesinde uzun dönem bekleme şu an 230 saniye. Hizmet yüzde 20 kısalınca 53 saniyeye iniyor, yüzde 77 azalma. İkinci turnikeyle 8 saniyenin altına düşüyor, yaklaşık yüzde 97 azalma.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Talep yüzde 20 artarsa gelenler kapasiteyi aşıyor. Kuyruk sürekli büyüyor ve bekleme 7 bin saniyeyi geçiyor.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "7.095 saniye gerçekçi mi?",
+     "a": "Bu bir tahmin değil, kararsızlık işareti. Ro 1'in üstünde olduğu için ortalama, benzetilen müşteri sayısı arttıkça büyür. Aynı senaryo sahadaki gibi 58 müşteriyle 102,62 saniye veriyor."
+    }
+   ]
+  },
+  {
+   "no": 47,
+   "seconds": 20,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Araç tarafı rahat. Mevcut bekleme 8,41 saniye. Talep yüzde 20 artsa bile 10,42 saniyeye çıkıyor ve sistem kararlı kalıyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "İyileştirmeler yüzde olarak büyük görünüyor: S1'de yüzde 37, S2'de yüzde 93 azalma. Ama saniye olarak kazanç yalnızca 3 ve 8 saniye.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 48,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Yüzdeler yanıltabilir. Bu yüzden saatte toplam kaç dakika bekleme kazandığımıza baktık: saatteki müşteri sayısı çarpı müşteri başına kazanç.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yayada S1 saatte yaklaşık 570 dakika, S2 yaklaşık 715 dakika kazandırıyor. S1 düşük maliyetli, S2 ise yatırım ya da ek personel istiyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araçta kazanç S1'de 3,7, S2'de 9,2 dakika. İkinci araç kapısına yatırım yapmaya değmez.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 49,
+   "seconds": 30,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Çalışmanın sınırlarını da açıkça söylemek istiyoruz. Tek bir gün ve kısa bir süre gözlem yaptık, başka gün ve saatlerde durum farklı olabilir.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "29 kişilik grubu dağılıma katamadık. Zamanları elle tuttuk, kayıt başına 1–2 saniye hata olabilir. K değerlerini ölçmedik, gözle tahmin ettik.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Uzun dönem modeller oturmuş bir sistemi varsayıyor, biz başlangıç dönemini gördük. Ayrıca verimiz üstel dağılıma tam uymuyor, M/M/1 formülleri bu yüzden yaklaşık kalıyor.",
+     "step": 0
+    }
+   ],
+   "qa": [
+    {
+     "q": "Slaytta 18 dakika, başka yerde 21 dakika yazıyor?",
+     "a": "18 dakika, yayaların ilk ve son gelişi arasındaki süre (17:44). Gözlemin tamamı yaklaşık 21 dakika."
+    }
+   ]
+  },
+  {
+   "no": 50,
+   "seconds": 25,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Önerilerimiz net. Yaya turnikesi kapasite sınırında. Normal saatlerde kontrolü hızlandırmak yeterli: düşük maliyetle bekleme yüzde 77 azalıyor. Yoğun saatlerde ikinci turnike açılmalı, yoksa kuyruk kontrolsüz büyüyor.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Araç kapısı rahat. Mevcut düzen yeterli, yatırıma gerek yok.",
+     "step": 0
+    },
+    {
+     "kind": "say",
+     "text": "Yöntem açısından öğrendiğimiz şu: üstel varsayımı test etmeden formüle güvenmemek gerekiyor. Gerçek veriyle benzetim ve sınırlı kapasite, gözleme en yakın sonuçları verdi.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 51,
+   "seconds": 10,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Kaynaklarımız burada. Projenin kendi raporu, veri seti ve programı; yöntem için de Winston, Law ile Park ve Miller. Sunumun arayüz tasarımı dengeX kütüphanesinden alındı.",
+     "step": 0
+    }
+   ],
+   "qa": []
+  },
+  {
+   "no": 52,
+   "seconds": 15,
+   "parts": [
+    {
+     "kind": "say",
+     "text": "Dinlediğiniz için teşekkür ederiz. Sorularınızı alabiliriz.",
+     "step": 0
+    },
+    {
+     "kind": "do",
+     "text": "Soruları paylaşın: veri ve modeller Haniye'de, kod Doğukan'da, benzetim ve sonuçlar sende",
+     "step": 0
+    },
+    {
+     "kind": "click",
+     "text": "Sorular bitince dengeX kapanışı (9 saniye, son karede logo kalır)",
+     "count": 1,
+     "step": 0
+    }
+   ],
+   "qa": []
+  }
+ ],
+ "glossary": {
+  "dogukan": [
+   {
+    "term": "Kod slaytları",
+    "text": "Slayt açılınca ilk parça vurgulu gelir. Her tıklama vurguyu bir sonraki parçaya taşır, sağdaki açıklama kutusu da ilerler."
+   },
+   {
+    "term": "Tohum (seed)",
+    "text": "Rassal sayı dizisinin başlangıç değeri: 12345. Aynı tohum her zaman aynı diziyi verir."
+   },
+   {
+    "term": "None",
+    "text": "Python'da “değer yok” demek. Veride tire olan kayıtlar None olur."
+   },
+   {
+    "term": "free_at",
+    "text": "Her kapının ne zaman boşalacağını tutan liste. Tek kapıda bir, iki kapıda iki değer vardır."
+   },
+   {
+    "term": "Hangi dosya?",
+    "text": "Kodu göstermen istenirse or3-sunum/analysis/kod/python/queue_project.py dosyasını aç (259 satır). or3-sunum klasörünün içinde duran aynı adlı dosya 209 satırlık eski sürümdür, senaryolar onda yok. Ki-kare testi ve 30×100 denemesi analysis/kod/python/extra_tests.py dosyasında."
+   }
+  ],
+  "haniye": [
+   {
+    "term": "λ (lambda)",
+    "text": "Geliş hızı: dakikada kaç müşteri geliyor."
+   },
+   {
+    "term": "μ (mü)",
+    "text": "Hizmet hızı: kapı dakikada kaç müşteriye hizmet verebilir."
+   },
+   {
+    "term": "ρ (ro)",
+    "text": "Kullanım oranı, λ bölü μ. 1'e yaklaştıkça kuyruk hızla uzar; 1'i geçerse kuyruk hiç bitmez."
+   },
+   {
+    "term": "Wq ve W",
+    "text": "Wq kuyrukta bekleme, W kuyruk artı hizmet, yani sistemde geçen toplam süre."
+   },
+   {
+    "term": "CV",
+    "text": "Değişim katsayısı: standart sapma bölü ortalama. Üstel dağılımda 1'dir; küçükse süreler birbirine yakın demektir."
+   },
+   {
+    "term": "K",
+    "text": "Model 2'de sisteme en fazla kaç müşteri sığdığı: yaya 10, araç 5."
+   }
+  ],
+  "mahmut-furkan": [
+   {
+    "term": "Benzetim",
+    "text": "Kuyruğu bilgisayarda müşteri müşteri yeniden oynatmak."
+   },
+   {
+    "term": "U",
+    "text": "0 ile 1 arasında rassal sayı. Bütün süreler bundan üretilir."
+   },
+   {
+    "term": "3a, 3b, 3c",
+    "text": "3a: üstel, 10.000 müşteri (kodu doğrular). 3b: gerçek veri, 10.000 müşteri. 3c: gerçek veri, sahadaki kadar müşteri."
+   },
+   {
+    "term": "S0, S1, S2, S3",
+    "text": "S0 mevcut durum, S1 hizmet %20 hızlı, S2 ikinci kapı, S3 talep %20 fazla."
+   },
+   {
+    "term": "Güven aralığı (±)",
+    "text": "30 tekrarın ortalamasının etrafındaki pay. Gerçek uzun dönem ortalamanın %95 güvenle bu aralıkta olduğunu söyler."
+   },
+   {
+    "term": "Uzun ve kısa dönem",
+    "text": "Uzun: sistemin oturmuş hâli (10.000 müşteri). Kısa: sahada izlediğimiz kadar müşteri."
+   }
+  ]
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "people": [
+  {
+   "id": "dogukan",
+   "name": "Doğukan Ercan",
+   "short": "Doğukan",
+   "role": "Giriş ve kod"
+  },
+  {
+   "id": "haniye",
+   "name": "Haniye Housseini",
+   "short": "Haniye",
+   "role": "Saha, veri ve kuyruk modelleri"
+  },
+  {
+   "id": "mahmut-furkan",
+   "name": "Mahmut Furkan Çiçek",
+   "short": "Mahmut Furkan",
+   "role": "Benzetim, sonuçlar ve öneriler"
+  }
+ ],
+ "blocks": [
+  {
+   "person": "dogukan",
+   "title": "Giriş",
+   "first": 1,
+   "last": 3
+  },
+  {
+   "person": "haniye",
+   "title": "Saha, veri, modeller",
+   "first": 4,
+   "last": 19
+  },
+  {
+   "person": "mahmut-furkan",
+   "title": "Benzetim",
+   "first": 20,
+   "last": 28
+  },
+  {
+   "person": "dogukan",
+   "title": "Kod",
+   "first": 29,
+   "last": 41
+  },
+  {
+   "person": "mahmut-furkan",
+   "title": "Sonuçlar ve kapanış",
+   "first": 42,
+   "last": 52
+  }
+ ],
+ "slides": [
+  {
+   "title": "Kapak",
+   "summary": "Merhaba, biz Doğukan, Haniye ve Mahmut Furkan. Fahrettin Altay İskelesi'nin yaya ve araç girişlerindeki kuyrukları inceledik.",
+   "seconds": 35
+  },
+  {
+   "title": "Amaç",
+   "summary": "Amacımız gerçek bir kuyruğu gözlemlemek, modellemek, benzetmek ve iyileştirmek.",
+   "seconds": 25
+  },
+  {
+   "title": "Altı aşama",
+   "summary": "Altı aşamada çalıştık: gözlem, veri analizi, kuyruk modeli, benzetim, senaryolar ve rapor.",
+   "seconds": 45
+  },
+  {
+   "title": "Gerçek sistem",
+   "summary": "İskelede iki ayrı kuyruk var: yaya turnikesi ve araç kapısı. İkisinde de tek hizmet noktası var.",
+   "seconds": 35
+  },
+  {
+   "title": "Saha fotoğrafları",
+   "summary": "Zaman damgalı fotoğraflar, verinin bu iskeleden ve bu saatlerde toplandığını gösteriyor.",
+   "seconds": 20
+  },
+  {
+   "title": "Nasıl ölçtük?",
+   "summary": "Kronometre ve videoyla her müşterinin geliş, hizmet başlangıcı ve ayrılış anını kaydettik.",
+   "seconds": 25
+  },
+  {
+   "title": "Akış diyagramı",
+   "summary": "Müşteri gelir, kapı boşsa hizmet alır, doluysa sırada bekler, sonra ayrılır.",
+   "seconds": 40
+  },
+  {
+   "title": "Veri özeti",
+   "summary": "Kullanım oranı yayada 0,908, araçta 0,454. Yaya kapısı sınırda, araç kapısı rahat.",
+   "seconds": 35
+  },
+  {
+   "title": "Veri temizleme",
+   "summary": "Ham veriyi değiştirmedik. Hangi kaydı neden çıkardığımızı tek tek yazdık.",
+   "seconds": 45
+  },
+  {
+   "title": "Gelişler arası süreler",
+   "summary": "Yaya gelişleri gruplar hâlinde ve düzensiz, araç gelişleri daha düzenli.",
+   "seconds": 25
+  },
+  {
+   "title": "Hizmet süreleri",
+   "summary": "Yaya hizmeti çok değişken, araç hizmeti neredeyse sabit: 18 ile 30 saniye arası.",
+   "seconds": 25
+  },
+  {
+   "title": "Dağılımlar yan yana",
+   "summary": "Dört dağılım yan yana gelince araç hizmetinin ne kadar sabit olduğu açıkça görülüyor.",
+   "seconds": 25
+  },
+  {
+   "title": "Kuyruk zamanla nasıl gelişti?",
+   "summary": "Gözlem neredeyse boş kuyrukla başladı. Yaya kuyruğu zamanla birikti, araçta beklemeler kısa kaldı.",
+   "seconds": 35
+  },
+  {
+   "title": "Üstel dağılım varsayımı",
+   "summary": "M/M/1'deki M, üstel dağılım demek. Dört veri setimizin ikisi buna açıkça uymuyor, ikisinde testler ayrışıyor.",
+   "seconds": 45
+  },
+  {
+   "title": "K-S ve ki-kare testi",
+   "summary": "İki test de yaya gelişlerini ve araç hizmetini reddediyor. Yaya hizmeti sınırda, araç gelişlerini yalnızca K-S kabul ediyor.",
+   "seconds": 40
+  },
+  {
+   "title": "Kuyruk modeli",
+   "summary": "İki sistem de tek kapılı ve FIFO. Model 1 sınırsız, Model 2 sınırlı kapasiteli.",
+   "seconds": 30
+  },
+  {
+   "title": "Model 1: M/M/1",
+   "summary": "Sınırsız kapasiteli model yayada 167, araçta 19 saniye bekleme veriyor.",
+   "seconds": 20
+  },
+  {
+   "title": "Model 2: M/M/1/K",
+   "summary": "Kapasite sınırlanınca yaya beklemesi 63 saniyeye iniyor. Gözlenen 53 saniyeye en yakın sonuç bu.",
+   "seconds": 25
+  },
+  {
+   "title": "Canlı hesaplayıcı",
+   "summary": "Kullanım oranı 1'e yaklaştıkça bekleme yavaş yavaş değil, patlayarak artıyor.",
+   "seconds": 60
+  },
+  {
+   "title": "Rassal sayı üreteci",
+   "summary": "Rassal sayıları hazır kütüphaneyle değil, kendi yazdığımız üreteçle ürettik.",
+   "seconds": 35
+  },
+  {
+   "title": "Ters dönüşüm: üstel",
+   "summary": "0 ile 1 arasındaki sayıyı, dağılım fonksiyonunun tersiyle süreye çeviriyoruz.",
+   "seconds": 35
+  },
+  {
+   "title": "Ters dönüşüm: gerçek veri",
+   "summary": "Gerçek veriyi korumak için, gözlediğimiz sürelerden eşit olasılıkla örnek çektik.",
+   "seconds": 35
+  },
+  {
+   "title": "Bir tekrarın içi",
+   "summary": "Her müşteri için geliş ve hizmet üretilir, bekleme hesaplanır, sonunda ortalama alınır.",
+   "seconds": 30
+  },
+  {
+   "title": "Elle izleyelim",
+   "summary": "İlk 10 müşteriyi tek tek izleyince programın ne yaptığı görülüyor.",
+   "seconds": 50
+  },
+  {
+   "title": "Üç deney",
+   "summary": "Üç deney kurduk, her birini 30 kez tekrarladık.",
+   "seconds": 40
+  },
+  {
+   "title": "Analitik sonuca yakınsama",
+   "summary": "Benzetim 167,09, formül 167,10 saniye verdi. Kod doğru çalışıyor.",
+   "seconds": 15
+  },
+  {
+   "title": "Canlı: aynı sonuç",
+   "summary": "Aynı tohumla çalıştırınca tarayıcıdaki sonuçlar rapordaki Python çıktısıyla aynı.",
+   "seconds": 30
+  },
+  {
+   "title": "Canlı: kendi senaryonuz",
+   "summary": "İstediğimiz senaryoyu burada anında deneyebiliyoruz.",
+   "seconds": 55
+  },
+  {
+   "title": "Programın haritası",
+   "summary": "Program 259 satır, ek kütüphane kullanmıyor ve her şeyi analyze fonksiyonu yönetiyor.",
+   "seconds": 40
+  },
+  {
+   "title": "Kod: ayarlar ve zaman",
+   "summary": "Ayarlar en üstte. Zamanları to_seconds saniyeye çeviriyor.",
+   "seconds": 35
+  },
+  {
+   "title": "Kod: veri okuma",
+   "summary": "read_data dosyayı okuyor, mean ortalamayı, std_dev standart sapmayı hesaplıyor.",
+   "seconds": 30
+  },
+  {
+   "title": "Kod: rassal sayı üreteci",
+   "summary": "random_u rassal sayıyı üretiyor, reset_random diziyi başa sarıyor.",
+   "seconds": 35
+  },
+  {
+   "title": "Kod: ters dönüşüm ve K-S",
+   "summary": "exponential ve from_data rassal sayıyı süreye çeviriyor, ks_test üstel uyumu ölçüyor.",
+   "seconds": 40
+  },
+  {
+   "title": "Kod: mm1",
+   "summary": "mm1 fonksiyonu Model 1'in formüllerini birebir hesaplıyor.",
+   "seconds": 25
+  },
+  {
+   "title": "Kod: mm1k",
+   "summary": "mm1k sınırlı kapasiteli Model 2'yi hesaplıyor.",
+   "seconds": 35
+  },
+  {
+   "title": "Kod: simulate_once",
+   "summary": "simulate_once benzetimin tek bir turunu oynatıyor. Programın kalbi burası.",
+   "seconds": 50
+  },
+  {
+   "title": "Kod: 30 tekrar ve senaryolar",
+   "summary": "simulate 30 tekrar yapıp güven aralığını hesaplıyor. Senaryolar küçük bir tabloda tanımlı.",
+   "seconds": 35
+  },
+  {
+   "title": "Kod: senaryo analizi",
+   "summary": "scenario_analysis dört senaryoyu aynı rassal sayılarla başlatıp mevcut durumla karşılaştırıyor.",
+   "seconds": 35
+  },
+  {
+   "title": "Kod: veriden parametreye",
+   "summary": "analyze veriyi temizleyip lambda ve müyü buluyor.",
+   "seconds": 40
+  },
+  {
+   "title": "Kod: özet, test, modeller",
+   "summary": "Veri özeti, K-S testi ve iki analitik model burada yazdırılıyor.",
+   "seconds": 25
+  },
+  {
+   "title": "Kod: deneyler ve çıktı",
+   "summary": "Üç deney çalışıyor, sonuç tablosu yazdırılıyor, en sonda senaryolar geliyor.",
+   "seconds": 40
+  },
+  {
+   "title": "Beş tahmin",
+   "summary": "Yayada gözleme en yakın yöntem Model 2, araçta gerçek veriyle benzetim.",
+   "seconds": 35
+  },
+  {
+   "title": "Yöntemlerin grafiği",
+   "summary": "Yayada uzun dönem yöntemler gözlemden çok uzak kalıyor.",
+   "seconds": 25
+  },
+  {
+   "title": "Doğrulama ve geçerlilik",
+   "summary": "Kod doğru: benzetim formülle örtüşüyor. Gerçeğe en yakın olanlar ise sınırlı kapasite ve gerçek veri.",
+   "seconds": 35
+  },
+  {
+   "title": "Dört senaryo",
+   "summary": "Dört senaryo: mevcut durum, daha hızlı hizmet, ikinci kapı ve artan talep.",
+   "seconds": 25
+  },
+  {
+   "title": "Senaryolar: yaya",
+   "summary": "Hizmeti yüzde 20 kısaltmak yaya beklemesini yüzde 77 azaltıyor. Yüzde 20 talep artışı ise sistemi kararsız yapıyor.",
+   "seconds": 20
+  },
+  {
+   "title": "Senaryolar: araç",
+   "summary": "Araçta bekleme zaten 8 saniye civarında. Talep yüzde 20 artsa bile 10 saniyede kalıyor.",
+   "seconds": 20
+  },
+  {
+   "title": "Saatte kazanılan bekleme",
+   "summary": "Yayada saatte yüzlerce dakika bekleme kazanılıyor, araçta 10 dakikadan az.",
+   "seconds": 25
+  },
+  {
+   "title": "Sınırlılıklar",
+   "summary": "Tek gün, kısa gözlem, elle ölçüm ve gözle tahmin edilen kapasite: sonuçları bu sınırlarla okumak gerekiyor.",
+   "seconds": 30
+  },
+  {
+   "title": "Sonuç ve öneriler",
+   "summary": "Yayada önce hızlı kontrol, yoğun saatte ikinci turnike. Araçta değişikliğe gerek yok.",
+   "seconds": 25
+  },
+  {
+   "title": "Kaynakça",
+   "summary": "Kaynaklarımız ekranda: rapor, veri seti, program ve üç yöntem kaynağı.",
+   "seconds": 10
+  },
+  {
+   "title": "Kapanış",
+   "summary": "Dinlediğiniz için teşekkür ederiz, sorularınızı alabiliriz.",
+   "seconds": 15
+  }
+ ]
+}

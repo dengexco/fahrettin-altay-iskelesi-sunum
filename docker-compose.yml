@@ -1,0 +1,18 @@
+# Tek kopya çalıştırın: canlı durum bu sürecin belleğinde tutulur.
+services:
+  sunum:
+    build: .
+    restart: unless-stopped
+    env_file: sunum.env
+    volumes: [durum:/veri]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    env_file: sunum.env
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./kurulum/Caddyfile:/etc/caddy/Caddyfile:ro
+      - sertifika:/data
+volumes:
+  durum:
+  sertifika:
